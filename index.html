@@ -625,24 +625,29 @@ details p{margin-top:9px;font-size:13.5px;color:var(--muted)}
 
 <script>
 /* رقم الواتساب: يتحط هنا بصيغة دولية من غير + (مثال 201012345678) وهو بيشغّل كل أزرار الواتساب. */
-var WA = "";
+var WA = "201038208907";
 
 (function () {
   if (WA) {
+    var msg0 = 'السلام عليكم، عايز أستفسر عن الأجهزة المتاحة عندكم';
     document.querySelectorAll('[data-wa]').forEach(function (el) {
-      el.addEventListener('click', function () {
-        var msg = el.getAttribute('data-wa') || '';
-        window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(msg), '_blank');
-      });
+      var msg = el.getAttribute('data-wa') || msg0;
+      var a = document.createElement('a');
+      a.className = el.className;
+      a.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.innerHTML = el.innerHTML;
+      el.replaceWith(a);
     });
     var f = document.getElementById('waFoot');
     if (f) {
-      var a = document.createElement('a');
-      a.href = 'https://wa.me/' + WA;
-      a.target = '_blank'; a.rel = 'noopener';
-      a.setAttribute('aria-label', 'واتساب');
-      a.innerHTML = f.innerHTML;
-      f.replaceWith(a);
+      var a2 = document.createElement('a');
+      a2.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg0);
+      a2.target = '_blank'; a2.rel = 'noopener';
+      a2.setAttribute('aria-label', 'واتساب');
+      a2.innerHTML = f.innerHTML;
+      f.replaceWith(a2);
     }
   }
 
